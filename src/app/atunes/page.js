@@ -21,7 +21,7 @@ export default function AtunPage() {
         // Lee la URL base de la API desde las variables de entorno, con fallback a localhost:3000
         const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
         // Realiza la petición GET al endpoint de atunes
-        const response = await fetch(`${apiUrl}/api/atunes`);
+        const response = await fetch(`${apiUrl}/api/mascotas`);
         // Si la respuesta no es OK lanza un error para ir al catch
         if (!response.ok) throw new Error('Error fetching data');
         // Convierte la respuesta a JSON
@@ -106,18 +106,9 @@ export default function AtunPage() {
                   <div className="flex items-center gap-3 p-3 bg-blue-50 rounded-lg">
                     <span className="text-2xl">⚖️</span>
                     <div>
-                      <p className="text-sm text-gray-600">Peso promedio</p>
+                      <p className="text-sm text-gray-600">Especie</p>
                       {/* Muestra el peso del atún en kg */}
-                      <p className="font-bold text-gray-900">{atun.peso} kg</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3 p-3 bg-green-50 rounded-lg">
-                    <span className="text-2xl">🌍</span>
-                    <div>
-                      <p className="text-sm text-gray-600">Origen</p>
-                      {/* Muestra el origen geográfico del atún */}
-                      <p className="font-bold text-gray-900">{atun.origen}</p>
+                      <p className="font-bold text-gray-900">{atun.especie}</p>
                     </div>
                   </div>
                 </div>
