@@ -23,7 +23,7 @@ export default function AtunDetail() {
     const fetchAtun = async () => {
       try {
         // Lee la URL base de la API desde las variables de entorno, con fallback a localhost:3000
-        const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3000';
+        const apiUrl = process.env.NEXT_PUBLIC_API_URL;
         // Realiza la petición GET al endpoint del atún concreto usando el id de la ruta
         const response = await fetch(`${apiUrl}/api/atunes/${params.id}`);
         // Si la respuesta no es OK lanza un error para ir al catch
